@@ -54,7 +54,7 @@ sales-analysis-forecasting-retail/
 1. Clone the repository:
 
 ```bash
-git clone <repository-url>
+git clone https://github.com/aachraf94/sales-analysis-forecasting-retail.git
 cd sales-analysis-forecasting-retail
 ```
 
