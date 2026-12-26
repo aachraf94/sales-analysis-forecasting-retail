@@ -1,5 +1,10 @@
 # Retail Sales Analysis and Forecasting
 
+![Python](https://img.shields.io/badge/Python-3776AB?logo=python&logoColor=white)
+![scikit-learn](https://img.shields.io/badge/scikit--learn-F7931E?logo=scikitlearn&logoColor=white)
+![XGBoost](https://img.shields.io/badge/XGBoost-EC6B23)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
+
 A comprehensive data science project focused on analyzing retail sales data, identifying business insights, and building predictive models to forecast future sales performance.
 
 ## 📋 Project Overview
@@ -26,7 +31,7 @@ The dataset contains retail sales transaction data including information about p
 ```
 sales-analysis-forecasting-retail/
 │
-├── data/
+├── data/                  # Not versioned: download it from Kaggle
 │   ├── raw/               # Original dataset from Kaggle
 │   ├── processed/         # Cleaned and transformed data
 │   └── external/          # Any additional datasets
@@ -34,7 +39,7 @@ sales-analysis-forecasting-retail/
 ├── notebooks/
 │   └── 01_retail_analysis.ipynb  # Main analysis notebook
 │
-├── models/                # Saved models
+├── models/                # Saved models (created by the notebook)
 ├── reports/               # Generated reports and figures
 │
 ├── requirements.txt       # Python dependencies
@@ -74,82 +79,29 @@ jupyter notebook
 
 5. Open and run `notebooks/01_retail_analysis.ipynb`
 
-## 📝 Tasks and Deliverables
+## 🔍 Results
 
-### Task 1: Data Exploration and Cleaning
+The dataset holds 1,000 transactions from 2023.
 
-- Handle missing or inconsistent values
-- Summarize the dataset (rows, columns, duplicates, data types)
-- Identify trends and patterns (seasonality, best-selling categories)
+**Sales analysis**
 
-### Task 2: Data Analysis
+- **Electronics** is the first category: $156,905 of revenue, 34.4% of the total
+- **Beauty** has the highest average transaction ($467.48) but the lowest quantity sold (771 units)
+- **May 2023** is the best month ($53,150)
+- Customers are evenly split (510 women, 490 men) and are about 41 years old on average
 
-Answer the following business questions:
+**Daily revenue model** (chronological split, last 20% of the days as test set)
 
-1. What are the top 5 best-selling products and categories by revenue?
-2. Which region has the highest average revenue per store?
-3. How does sales performance vary across different months?
+| Model | Test RMSE | Test MAE | Test R² |
+|---|---|---|---|
+| XGBoost | $215.72 | $138.49 | 0.951 |
+| Random Forest | $242.63 | $154.49 | 0.938 |
 
-### Task 3: Visualization
+A linear regression reaches R² = 1.0. This perfect score is a warning, not a success: some features are computed from the sales
+of the same day, so they already contain the answer. These models therefore explain the revenue of a day; forecasting future
+days requires keeping only the features known in advance (calendar, lags, moving averages).
 
-- Create meaningful visualizations (bar charts, line plots, heatmaps)
-- Include advanced visualizations (e.g., sales heatmap by region and month)
-- Showcase trends and insights through visual storytelling
-
-### Task 4: Predictive Modeling
-
-**Objective**: Predict daily revenue of a store based on historical data
-
-**Steps**:
-
-1. Feature engineering (create relevant features from date, product, region, etc.)
-2. Split data into training and testing sets
-3. Train multiple models:
-   - Linear Regression
-   - Random Forest
-   - XGBoost
-4. Evaluate models using metrics:
-   - RMSE (Root Mean Squared Error)
-   - MAE (Mean Absolute Error)
-   - R² (Coefficient of Determination)
-5. Select the best model and justify the choice
-
-### Task 5: Recommendations
-
-- Provide actionable insights based on analysis findings
-- Suggest 2-3 data-driven strategies for increasing revenue
-- Consider seasonality, product categories, regional performance
-
-### Task 6: Presentation - Data Science Trends and Challenges
-
-Prepare a presentation (5-10 slides) covering:
-
-1. **Overview of Data Science Trends**
-
-   - Emerging technologies (Generative AI, LLMs, AutoML)
-   - Key trends (Ethical AI, data privacy, real-time analytics)
-
-2. **Challenges in Data Science**
-
-   - Data quality and availability
-   - Scalability and infrastructure
-   - Model interpretability and explainability
-   - Model deployment and monitoring
-
-3. **Recap of Key Algorithms**
-
-   - Overview of common algorithms (regression, decision trees, clustering, neural networks)
-   - Summary table with applications, strengths, and limitations
-
-4. **Analysis and Recommendations Recap**
-
-   - Key findings from the retail sales analysis
-   - Predictive modeling results
-   - Business recommendations
-
-5. **Personal Perspective**
-   - Future of data science
-   - Approach to overcoming challenges
+**Recommendations**: cross-sell beauty products at checkout, create Electronics + Clothing bundles, and segment offers by age.
 
 ## 🛠️ Technologies Used
 
@@ -160,13 +112,6 @@ Prepare a presentation (5-10 slides) covering:
 - **XGBoost**: Advanced gradient boosting
 - **Jupyter Notebook**: Interactive development environment
 
+## 📜 License
 
-## 📈 Expected Outcomes
-
-1. Clean and well-documented dataset
-2. Comprehensive exploratory data analysis with visualizations
-3. Answers to key business questions
-4. Trained and evaluated predictive models
-5. Actionable business recommendations
-6. Professional presentation on data science landscape
-
+Code under the [MIT](LICENSE) license, by [Achraf Abdelkebir](https://github.com/aachraf94). The dataset keeps the terms of its Kaggle page.
